@@ -1,0 +1,270 @@
+:root {
+  --cor-principal: #B83A2D;
+  --cor-principal-escura: #8F2A1F;
+  --cor-destaque: #F48FB1;
+  --cor-fundo: #FFF8F6;
+  --cor-superficie: #FFFFFF;
+  --cor-superficie-suave: #FCEEF3;
+  --cor-texto: #1E1615;
+  --cor-texto-secundario: #5A4643;
+  --cor-borda: #EBD2CE;
+  --raio-borda: 18px;
+  --sombra-card: 0 10px 28px rgba(30, 22, 21, 0.08);
+  --transicao: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cabeçalho e navegação */
+body > header {
+  background: linear-gradient(135deg, var(--cor-principal) 0%, var(--cor-principal-escura) 100%);
+  color: #FFFFFF;
+  padding: 2.5rem 1.25rem 3rem;
+  border-bottom: 4px solid var(--cor-destaque);
+}
+
+body > header > div {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+body > header > div > p:first-child {
+  display: inline-block;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+body > header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+body > header > div > p:last-child {
+  max-width: 62ch;
+  font-size: 1.05rem;
+  color: #FFE9F0;
+}
+
+body > header nav {
+  max-width: 1120px;
+  margin: 1.75rem auto 0;
+}
+
+body > header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+body > header nav a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(244, 143, 177, 0.55);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+body > header nav a:hover,
+body > header nav a:focus-visible {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Conteúdo principal */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+section > header {
+  margin-bottom: 1.75rem;
+}
+
+section > header h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+  font-weight: 800;
+  color: var(--cor-principal);
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+section > header h2::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--cor-destaque);
+  border: 2px solid var(--cor-principal);
+}
+
+section > header p {
+  margin-top: 0.35rem;
+  color: var(--cor-texto-secundario);
+  font-size: 1rem;
+}
+
+/* Linha do Tempo — três parágrafos separados e bem espaçados */
+#linha-do-tempo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+#linha-do-tempo > div > p {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid var(--cor-principal);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  color: var(--cor-texto-secundario);
+  font-size: 1rem;
+  box-shadow: var(--sombra-card);
+  transition: border-left-color var(--transicao), transform var(--transicao);
+}
+
+#linha-do-tempo > div > p:hover {
+  border-left-color: var(--cor-destaque);
+  transform: translateX(4px);
+}
+
+#linha-do-tempo > div > p strong {
+  color: var(--cor-principal);
+  font-weight: 700;
+}
+
+/* Meu Top 3 do Semestre — cards lado a lado com Flexbox */
+#top-3 ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: stretch;
+  counter-reset: top-rank;
+}
+
+#top-3 ol > li {
+  flex: 1 1 100%;
+  counter-increment: top-rank;
+  display: flex;
+}
+
+#top-3 article {
+  width: 100%;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+#top-3 article:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-destaque);
+}
+
+#top-3 article::before {
+  content: "#" counter(top-rank);
+  align-self: flex-start;
+  background-color: var(--cor-principal);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--cor-destaque);
+}
+
+#top-3 h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cor-texto);
+}
+
+#top-3 p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.95rem;
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--cor-texto);
+  color: #F7ECEA;
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  border-top: 4px solid var(--cor-principal);
+  font-size: 0.92rem;
+}
+
+footer time {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+/* Responsividade: tablet e desktop */
+@media (min-width: 768px) {
+  body > header {
+    padding: 3.25rem 2rem 3.5rem;
+  }
+
+  main {
+    padding: 3.5rem 2rem 4.5rem;
+  }
+
+  #linha-do-tempo > div > p {
+    padding: 1.25rem 1.5rem;
+  }
+
+  #top-3 ol > li {
+    flex: 1 1 calc(33.333% - 1rem);
+  }
+}
